@@ -6,7 +6,7 @@ Processing signatures:
 	daily.hdb
 		md5: 23, sha1: 0, sha256: 0
 	eset.md5
-		md5: 6134, sha1: 0, sha256: 11
+		md5: 6136, sha1: 0, sha256: 11
 	main.hdb
 		Skipping excluded hash: 4a01eb2124846787b081029aa1f378a8
 		Skipping excluded hash: 3edcf50443af194bf5131b0f35e3671d
@@ -30,7 +30,7 @@ Processing signatures:
 		Skipping excluded hash: a7925c63f1198b69f051392722643e07
 		md5: 20402, sha1: 0, sha256: 0
 	malshare.md5
-		md5: 233, sha1: 0, sha256: 0
+		md5: 240, sha1: 0, sha256: 0
 	sanesecurity-bofhland_malware_attach.hdb
 		md5: 1812, sha1: 0, sha256: 0
 	sanesecurity-crdfam.clamav.hdb
@@ -40,11 +40,11 @@ Processing signatures:
 	sanesecurity-malware.expert.hdb
 		md5: 1, sha1: 0, sha256: 0
 	sanesecurity-rogue.hdb
-		md5: 0, sha1: 0, sha256: 1081
+		md5: 0, sha1: 0, sha256: 1099
 	sanesecurity-spamattach.hdb
 		md5: 0, sha1: 0, sha256: 14
 	sanesecurity-spamimg.hdb
-		md5: 0, sha1: 0, sha256: 1034
+		md5: 0, sha1: 0, sha256: 1047
 	sanesecurity-winnow.attachments.hdb
 		md5: 0, sha1: 0, sha256: 0
 	sanesecurity-winnow_bad_cw.hdb
@@ -57,13 +57,13 @@ Processing signatures:
 		md5: 239, sha1: 0, sha256: 0
 	threatview.md5
 		md5: 10, sha1: 0, sha256: 0
-Lines read: valid: 31090, invalid: 0
-Read count: md5: 28903, sha1: 0, sha256: 2187, domains: 0
-Added count: md5: 28856, sha1: 0, sha256: 2140, domains: 0
-Approximate count: md5: 28855, sha1: 0, sha256: 2140, domains: 0
+Lines read: valid: 31131, invalid: 0
+Read count: md5: 28912, sha1: 0, sha256: 2219, domains: 0
+Added count: md5: 28865, sha1: 0, sha256: 2171, domains: 0
+Approximate count: md5: 28864, sha1: 0, sha256: 2171, domains: 0
 Max amount: md5: 7600000, sha1: 100000, sha256: 2200000, domains: 6000000
-Fill amount: md5: 0.3796842%, sha1: 0.0%, sha256: 0.097272724%, domains: 0.0%
-App reported count: 30995
-Expected false postive rate: md5: 2.021230725257972E-44, sha1: 0.0, sha256: 1.8102346457421514E-54, domains: 0.0
+Fill amount: md5: 0.3798026%, sha1: 0.0%, sha256: 0.098681815%, domains: 0.0%
+App reported count: 31035
+Expected false postive rate: md5: 2.0319892097983485E-44, sha1: 0.0, sha256: 2.310839417515416E-54, domains: 0.0
 Testing exclusions:
 	No exclusions found :)
