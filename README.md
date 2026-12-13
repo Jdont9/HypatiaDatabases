@@ -67,9 +67,7 @@ Every database file is signed on its own, so an attacker could replay an old set
 
 ## Contribution
 
-**Development work is done on GitHub, Codeberg is only a mirror.**
-
-We are always looking for new sources to add to our databases, so if you come across one that you believe could work, please either create an issue with the link to the source, and its copyright, or if you can, submit a pull request to add it to the GitHub Actions file.
+I am always looking for new sources to add to my databases, so if you come across one that you believe could work, please either create an issue with the link to the source, and its copyright, or if you can, submit a pull request to add it to the GitHub Actions file.
 
 If adding a new source, the general process is:
 1. Download the source to the `/various/vendor` directory.
