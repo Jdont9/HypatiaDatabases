@@ -1,5 +1,5 @@
 # Hypatia Databases
-This repository contains the database files, the generation scripts and the web server for the malware databases used in the FOSS android antivirus [Hypatia](https://github.com/MaintainTeam/Hypatia).
+This repository contains the database files, the generation scripts and the web server for the malware signature databases used by **[Asclépios AV](https://github.com/Jdont9/Asclepios)**, a FOSS malware scanner for Android forked from [Hypatia](https://github.com/MaintainTeam/Hypatia).
 ## Structure
 This is a manual mirror and backup generator of https://codeberg.org/MaintainTeam/HypatiaDatabases which generates the default databases.
 
@@ -26,6 +26,8 @@ This repo has several branches. The `main` branch contains the [code](.github/wo
 - [URLhaus hostfile](https://urlhaus.abuse.ch/api/) (abuse.ch)
 
 Extra domain sources (HaGeZi, Phishing.Database, URLhaus, MVT, Avast, Infosec, Citizen Lab) are filtered against an allowlist (Tranco top 10k + MISP warninglists) before being merged. The Divest list is not filtered.
+## Whitelist mode
+A whitelist mode exists (`WHITELIST.md`): known-legitimate hashes are excluded from the signature databases before the Bloom filters are built, reducing false positives in Asclépios AV.
 ## Generation
 The databases are generated on GitHub's and Codeberg's CI. We utilize a fork of Divest Mobile's [database generator](./src/main/java/org/maintainteam/hypatiadatabases/App.java) to sort the database files, aggregate the hashes, and then create Bloom Filters from them. Then, GitHub/Codeberg Pages are used to publish the files online.
 ## Anti-rollback manifest
