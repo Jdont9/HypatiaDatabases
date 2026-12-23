@@ -1,0 +1,44 @@
+name: Comparer de nouvelles sources
+
+# Lancement manuel uniquement. Lecture seule : ne modifie ni les bases ni les branches.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Récupérer la base de domaines publiée (branche unsigned)
+        run: |
+          git fetch --depth 1 origin unsigned
+          git show FETCH_HEAD:hypatia-domains-bloom.bin > "$RUNNER_TEMP/domains.bin"
+          ls -l "$RUNNER_TEMP/domains.bin"
+
+      - name: Comparer
+        shell: bash
+        run: |
+          mkdir -p resultats
+          python3 tools/compare_new_sources.py --bloom "$RUNNER_TEMP/domains.bin" --out resultats \
+            2>&1 | tee resultats/resume.txt
+
+      - name: Afficher le résumé
+        if: always()
+        run: |
+          {
+            echo '```'
+            cat resultats/resume.txt 2>/dev/null || echo "Aucun résultat : voir le journal."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier les listes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: nouveaux-domaines
+          path: resultats/
