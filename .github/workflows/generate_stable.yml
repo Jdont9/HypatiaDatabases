@@ -936,6 +936,15 @@ jobs:
             if ! cmp -s "$ws/cache-new/malshare.csv" "$cache"; then echo "MALSHARE_CACHE_UPDATED=1" >> "$GITHUB_ENV"; fi
           fi
 
+      # CERT Polska warning list + FSMA warnings (CC BY 4.0). Appended to domains-extra.txt,
+      # so they go through the allowlist below.
+      - name: DATABASE PREPARATION - CERT Polska and FSMA domains
+        continue-on-error: true
+        run: |
+          mkdir -p "${{ github.workspace }}/various"
+          python3 "${{ github.workspace }}/tools/fetch_public_warnings.py" \
+            "${{ github.workspace }}/various/domains-extra.txt"
+
       # Domain post-processing: extra sources (MVT, Avast, URLhaus, Infosec, Citizen Lab,
       # HaGeZi) are written to various/domains-extra.txt, filtered against an allowlist
       # (Tranco top-N + MISP warninglists), validated, then appended to divested.txt.

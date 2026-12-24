@@ -11,7 +11,7 @@ It is a fork of [MaintainTeam/HypatiaDatabases](https://codeberg.org/MaintainTea
   - [`.github/workflows/generate_extended.yml`](.github/workflows/generate_extended.yml): weekly generation of the extended MD5 database (cron Monday 03:00 UTC).
   - `compare_divest.yml` / `check_divest_sources.yml`: maintenance workflows for the Divest domain list.
   - [`src/.../App.java`](src/main/java/org/maintainteam/hypatiadatabases/App.java): the generator, a fork of Divest Mobile's database tool.
-  - [`tools/`](tools): Python helpers (`build_manifest.py`, `fdroid_hashes.py`, `stalkerware_indicators.py`, `build_divest_domains.py`, `check_divest_sources.py`, `fetch_extra_domains.py`, `zip_only_coverage.py`).
+  - [`tools/`](tools): Python helpers (`build_manifest.py`, `fdroid_hashes.py`, `stalkerware_indicators.py`, `build_divest_domains.py`, `check_divest_sources.py`, `fetch_extra_domains.py`, `fetch_public_warnings.py`, `zip_only_coverage.py`).
   - [`static/`](static): self-test canary files shipped inside the databases.
 - The `unsigned` branch holds the generated databases before signing.
 - The `gh-pages` branch holds the signed databases, deployed and served to the app over GitHub Pages.
@@ -43,7 +43,11 @@ Built from ClamAV's `main`/`daily` signatures (unpacked with `sigtool`) plus the
 - [HaGeZi Threat Intelligence Feeds](https://github.com/hagezi/dns-blocklists)
 - [URLhaus hostfile](https://urlhaus.abuse.ch/api/) (abuse.ch)
 
-Extra domain sources (HaGeZi, Phishing.Database, URLhaus, MVT, Avast, Infosec, Citizen Lab) are filtered against an allowlist (Tranco top 10k + MISP warninglists) before being merged. The Divest list is not filtered.
+- [Meta Threat Research](https://github.com/meta/threat-research) (MIT), static cleaned copy in `divest-static/meta.txt`
+- [CERT Polska Warning List](https://cert.pl/en/warning-list/)
+- [FSMA warnings](https://www.fsma.be/en/warnings) (source: FSMA, Belgium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); only domain names are extracted)
+
+Extra domain sources (HaGeZi, Phishing.Database, URLhaus, MVT, Avast, Infosec, Citizen Lab, CERT Polska, FSMA) are filtered against an allowlist (Tranco top 10k + MISP warninglists) before being merged. The Divest list is not filtered.
 
 ## Whitelist (known-good files)
 
