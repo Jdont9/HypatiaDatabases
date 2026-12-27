@@ -44,6 +44,7 @@ Built from ClamAV's `main`/`daily` signatures (unpacked with `sigtool`) plus the
 - [URLhaus hostfile](https://urlhaus.abuse.ch/api/) (abuse.ch)
 
 - [Meta Threat Research](https://github.com/meta/threat-research) (MIT), static cleaned copy in `divest-static/meta.txt`
+- Triada / Keenadu indicators from [Securelist](https://securelist.com/keenadu-android-backdoor/118913/) ([Triada](https://securelist.com/triada-trojan-modules-analysis/116380/)) and [Sophos](https://www.sophos.com/en-us/blog/android-devices-ship-with-firmware-level-malware): static copies in `static/firmware-backdoors.md5` and `divest-static/firmware-backdoors.txt`
 - [CERT Polska Warning List](https://cert.pl/en/warning-list/)
 - [FSMA warnings](https://www.fsma.be/en/warnings) (source: FSMA, Belgium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); only domain names are extracted)
 
